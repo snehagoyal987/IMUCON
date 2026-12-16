@@ -1640,60 +1640,6 @@ def register():
 
 
         # ====================================================
-        # BLS-ACLS COMBINED 30 SEAT CAPACITY
-        # ====================================================
-
-        bls_categories = {
-
-            "BLS - ACLS Course Only "
-            "(Till 1st November 2026)",
-
-            "BLS - ACLS Course Only "
-            "(After 1st November 2026)",
-
-            "BLS-ACLS Course with Conference "
-            "Registration (Till 1st November 2026)",
-
-            "BLS-ACLS Course with Conference "
-            "Registration (After 1st November 2026)"
-        }
-
-
-        if pass_category in bls_categories:
-
-            bls_count = (
-                registrations_collection
-                .count_documents({
-
-                    "pass_category": {
-
-                        "$in":
-                            list(
-                                bls_categories
-                            )
-
-                    }
-
-                })
-            )
-
-
-            if bls_count >= 30:
-
-                return jsonify({
-
-                    "success": False,
-
-                    "message":
-                        "The BLS-ACLS course "
-                        "capacity of 30 "
-                        "registrations has "
-                        "been reached."
-
-                }), 400
-
-
-        # ====================================================
         # SINGLE ATTENDEE ONLY
         # ====================================================
 
